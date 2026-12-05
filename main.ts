@@ -1,2 +1,6 @@
-const { mkdirSync: ensureDir, writeFileSync: emitFile } = await import("node:fs"); const { dirname: parentOf, join: joinPath } = await import("node:path"); const patchNote = "Breaking change: bees are now load-bearing infrastructure; removing them will crash agriculture.";
-const destination = joinPath(process.env.MAKEFUN_OUTPUT_DIR ?? "/output", "entry.txt"); ensureDir(parentOf(destination), { recursive: true }); emitFile(destination, patchNote, "utf8");
+import { mkdirSync, writeFileSync } from "node:fs";
+
+const entry = "Fixed: déjà vu. Fixed: déjà vu. (See previous fix.)";
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(`${outDir}/entry.txt`, entry, "utf8");
